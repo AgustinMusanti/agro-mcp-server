@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agro-argentina": {
+      "command": "C:\\RUTA\\A\\agro-mcp-server\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\RUTA\\A\\agro-mcp-server\\server.py"]
+    }
+  }
+}

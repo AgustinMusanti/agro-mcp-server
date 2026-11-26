@@ -1,0 +1,15 @@
+{
+  "norma": "Decreto 423/2026",
+  "publicado": "2026-06-03",
+  "vigente_desde_mes": "2026-11",
+  "fuente": "Boletín Oficial (transcripto de AgroView, src/lib/data-sources/retenciones.ts)",
+  "items": [
+    {"producto": "soja", "item": "Poroto de soja", "actual": 24.0, "dic2027": 21.0, "dic2028": 15.0, "aprox2027": false, "aprox2028": false},
+    {"producto": "soja_derivados", "item": "Harina y aceite de soja", "actual": 22.5, "dic2027": 19.5, "dic2028": 13.5, "aprox2027": false, "aprox2028": false},
+    {"producto": "maiz", "item": "Maíz", "actual": 8.5, "dic2027": 7.5, "dic2028": 5.5, "aprox2027": true, "aprox2028": false},
+    {"producto": "sorgo", "item": "Sorgo", "actual": 8.5, "dic2027": 7.5, "dic2028": 5.5, "aprox2027": true, "aprox2028": false},
+    {"producto": "trigo", "item": "Trigo", "actual": 5.5, "dic2027": 5.5, "dic2028": 5.5, "aprox2027": false, "aprox2028": false},
+    {"producto": "cebada", "item": "Cebada", "actual": 5.5, "dic2027": 5.5, "dic2028": 5.5, "aprox2027": false, "aprox2028": false},
+    {"producto": "girasol", "item": "Girasol", "actual": 4.5, "dic2027": 3.5, "dic2028": 2.5, "aprox2027": true, "aprox2028": true}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "fuente": "Bolsa de Comercio de Rosario · Precios FOB/FAS Argentina (ediciones 2025-10-01 y 2026-03-17). Transcripto de AgroView, src/config/gastos-embarque.ts",
+  "default_usd_tn": 15,
+  "items": {
+    "soja": {"usd_tn": 15, "referencia": "BCR"},
+    "maiz": {"usd_tn": 10, "referencia": "BCR"},
+    "trigo": {"usd_tn": 11, "referencia": "BCR"},
+    "sorgo": {"usd_tn": 11, "referencia": "BCR"},
+    "girasol": {"usd_tn": 15, "referencia": "default"},
+    "cebada": {"usd_tn": 15, "referencia": "default"}
+  }
+}

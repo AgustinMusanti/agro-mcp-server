@@ -1,0 +1,13 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# La base se regenera con la ingesta. No se versiona: contiene series de CBOT
+# (Yahoo Finance), cuyos términos restringen la redistribución.
+data/*.db
+data/*.db.tmp
+
+# Claude Code local
+.claude/
