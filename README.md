@@ -11,7 +11,7 @@ Los datos vienen de [AgroView](https://agroview-ar.vercel.app), un dashboard del
 | Dato | Cobertura | Fuente |
 |---|---|---|
 | Precio FOB oficial: soja, maíz, trigo, girasol, cebada, sorgo (USD/tn) | nov-2021 → hoy, diario | MAGyP |
-| Chicago (CBOT, futuro continuo): soja, maíz, trigo (USD/tn) | nov-2021 → hoy, diario | CME vía Yahoo Finance |
+| Chicago (CBOT, futuro continuo): soja, maíz, trigo (USD/tn) | nov-2021 → hoy, diario | CME/CBOT |
 | Basis puerto (FOB − Chicago): soja, maíz, trigo | nov-2021 → hoy, diario | calculado en AgroView |
 | Dólar mayorista A3500 | nov-2021 → hoy, días hábiles | BCRA |
 | Producción por campaña: soja, maíz, trigo | 15 campañas | MAGyP, datos abiertos |
@@ -188,11 +188,11 @@ FROM v_produccion WHERE producto IN ('soja','maiz') ORDER BY campania_inicio DES
 - Girasol, cebada y sorgo no cotizan en Chicago: no tienen CBOT ni basis (aparecen con `NULL` en `v_fob_vs_cbot`).
 - Las dos últimas campañas de producción son provisorias (`es_provisoria = 1`).
 - Los gastos de embarque son un supuesto, no un dato publicado a diario; las retenciones 2027/2028 marcadas como aproximadas son estimaciones del cronograma.
-- **Licencia de los datos**: la base no se versiona en el repo porque incluye series de CBOT vía Yahoo Finance, con términos de redistribución restrictivos. Cada usuario la genera localmente con la ingesta.
+- **Licencia de los datos**: la base no se versiona en el repo porque incluye series con restricciones de redistribución. Cada usuario la genera localmente con la ingesta.
 
 ## Roadmap (v2)
 
-Fertilizantes (World Bank e IF), gasoil, hacienda y relación novillo/maíz, FAS oficial y A3 cuando acumulen historia, y una ingesta opcional de clima/ENSO.
+Más fuentes de datos (fertilizantes, hacienda, clima) e ingesta incremental.
 
 ## Autor
 
