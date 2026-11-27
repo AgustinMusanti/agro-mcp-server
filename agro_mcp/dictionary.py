@@ -49,7 +49,8 @@ DICTIONARY: dict[str, dict[str, str]] = {
     },
     "ref_retenciones": {
         "": "Derechos de exportación vigentes y previstos según el Decreto 423/2026 (cargado a mano desde la norma).",
-        "alicuota_actual_pct": "Alícuota vigente en %.",
+        "alicuota_actual_pct": "Alícuota vigente en %, según el snapshot de alicuotas_al_mes.",
+        "alicuotas_al_mes": "Mes (yyyy-mm) al que corresponden las alícuotas 'actuales': fecha de corte del snapshot. NO es la fecha de entrada en vigencia (el decreto es de junio de 2026 y las alícuotas pueden haber cambiado antes).",
         "alicuota_dic2027_pct": "Alícuota prevista a diciembre de 2027, en %.",
         "alicuota_dic2028_pct": "Alícuota prevista a diciembre de 2028, en %.",
         "dic2027_aproximada": "1 si el valor 2027 es una estimación del cronograma gradual.",

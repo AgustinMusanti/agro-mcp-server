@@ -42,6 +42,14 @@ def test_reference_tables_loaded(db_path):
     assert q(db_path, "SELECT COUNT(*) FROM ref_gastos_embarque")[0][0] == 6
 
 
+def test_retenciones_snapshot_month_is_not_called_vigencia(db_path):
+    cols = {r[1] for r in q(db_path, "PRAGMA table_info(ref_retenciones)")}
+    assert "alicuotas_al_mes" in cols and "vigente_desde_mes" not in cols
+    assert q(db_path, "SELECT DISTINCT alicuotas_al_mes FROM v_retenciones") == [("2026-11",)]
+    doc = q(db_path, "SELECT descripcion FROM meta_diccionario WHERE objeto='ref_retenciones' AND columna='alicuotas_al_mes'")
+    assert doc and "NO es la fecha de entrada en vigencia" in doc[0][0]
+
+
 def test_dictionary_covers_every_table_and_view(db_path):
     objetos = {r[0] for r in q(db_path, "SELECT name FROM sqlite_master WHERE type IN ('table','view')")}
     documentados = {r[0] for r in q(db_path, "SELECT objeto FROM meta_diccionario WHERE columna = ''")}

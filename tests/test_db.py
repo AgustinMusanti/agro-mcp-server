@@ -8,6 +8,21 @@ def test_select_works(db_path):
     assert res["columns"] == ["n"] and res["rows"] == [[5]] and not res["truncated"]
 
 
+@pytest.mark.parametrize(
+    "sql",
+    ["-- promedio\nSELECT 1", "/* nota */ SELECT 1", "  -- a\n  -- b\n/* c */\nWITH x AS (SELECT 1) SELECT * FROM x", "SELECT 1 -- final"],
+)
+def test_leading_and_trailing_comments_allowed(db_path, sql):
+    assert db.run_query(sql, db_path=db_path)["row_count"] == 1
+
+
+@pytest.mark.parametrize("sql", ["-- solo comentario", "/* solo */", "-- c\nDELETE FROM dim_producto", "/* c */ DROP TABLE dim_producto"])
+def test_comments_do_not_bypass_validation(db_path, sql):
+    with pytest.raises(db.QueryError):
+        db.run_query(sql, db_path=db_path)
+    assert db.run_query("SELECT COUNT(*) FROM dim_producto", db_path=db_path)["rows"] == [[7]]
+
+
 def test_cte_allowed(db_path):
     res = db.run_query("WITH x AS (SELECT 1 AS a) SELECT a FROM x", db_path=db_path)
     assert res["rows"] == [[1]]

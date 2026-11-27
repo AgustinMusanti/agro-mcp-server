@@ -1,7 +1,7 @@
 {
   "norma": "Decreto 423/2026",
   "publicado": "2026-06-03",
-  "vigente_desde_mes": "2026-11",
+  "alicuotas_al_mes": "2026-11",
   "fuente": "Boletín Oficial (transcripto de AgroView, src/lib/data-sources/retenciones.ts)",
   "items": [
     {"producto": "soja", "item": "Poroto de soja", "actual": 24.0, "dic2027": 21.0, "dic2028": 15.0, "aprox2027": false, "aprox2028": false},

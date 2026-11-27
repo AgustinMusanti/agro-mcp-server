@@ -94,7 +94,7 @@ CREATE TABLE ref_retenciones (
     dic2027_aproximada   INTEGER NOT NULL CHECK (dic2027_aproximada IN (0, 1)),
     dic2028_aproximada   INTEGER NOT NULL CHECK (dic2028_aproximada IN (0, 1)),
     norma                TEXT    NOT NULL,
-    vigente_desde_mes    TEXT    NOT NULL             -- yyyy-mm al que corresponde la alícuota actual
+    alicuotas_al_mes     TEXT    NOT NULL             -- yyyy-mm de corte del snapshot (NO la fecha de entrada en vigencia)
 );
 
 -- Gastos de embarque supuestos (se descuentan del FOB para estimar el FAS).
@@ -177,6 +177,6 @@ JOIN dim_producto p ON p.producto_id = fp.producto_id;
 CREATE VIEW v_retenciones AS
 SELECT p.codigo AS producto, r.item, r.alicuota_actual_pct, r.alicuota_dic2027_pct,
        r.alicuota_dic2028_pct, r.dic2027_aproximada, r.dic2028_aproximada,
-       r.norma, r.vigente_desde_mes
+       r.norma, r.alicuotas_al_mes
 FROM ref_retenciones r
 JOIN dim_producto p ON p.producto_id = r.producto_id;

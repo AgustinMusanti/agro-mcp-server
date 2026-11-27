@@ -257,13 +257,13 @@ def build_database(source_dir: Path, db_path: Path) -> dict[str, int]:
             [
                 (
                     producto_id[i["producto"]], i["item"], i["actual"], i["dic2027"], i["dic2028"],
-                    int(i["aprox2027"]), int(i["aprox2028"]), retenciones["norma"], retenciones["vigente_desde_mes"],
+                    int(i["aprox2027"]), int(i["aprox2028"]), retenciones["norma"], retenciones["alicuotas_al_mes"],
                 )
                 for i in retenciones["items"]
             ],
             columns=[
                 "producto_id", "item", "alicuota_actual_pct", "alicuota_dic2027_pct", "alicuota_dic2028_pct",
-                "dic2027_aproximada", "dic2028_aproximada", "norma", "vigente_desde_mes",
+                "dic2027_aproximada", "dic2028_aproximada", "norma", "alicuotas_al_mes",
             ],
         )
         counts["ref_retenciones"] = _insert(con, "ref_retenciones", ret)

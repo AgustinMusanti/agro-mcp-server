@@ -24,6 +24,8 @@ class QueryError(Exception):
 
 
 _ALLOWED_ACTIONS = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
+# Espacios y comentarios (-- hasta fin de línea, /* ... */) al comienzo de la consulta.
+_LEADING_COMMENTS = re.compile(r"^(?:\s+|--[^\n]*(?:\n|$)|/\*.*?\*/)+", re.DOTALL)
 _IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -55,9 +57,12 @@ def run_query(
     timeout_s = timeout_s or config.QUERY_TIMEOUT_S
 
     sql = sql.strip().rstrip(";").strip()
-    if not sql:
+    # Los comentarios iniciales son válidos en SQL (los LLM los agregan seguido):
+    # se ignoran solo para decidir si la consulta empieza con SELECT/WITH.
+    body = _LEADING_COMMENTS.sub("", sql, count=1)
+    if not body:
         raise QueryError("La consulta está vacía.")
-    if not re.match(r"(?is)^(select|with)\b", sql):
+    if not re.match(r"(?i)(select|with)\b", body):
         raise QueryError("Solo se permiten consultas SELECT (o WITH ... SELECT).")
 
     with closing(connect(db_path)) as con:
